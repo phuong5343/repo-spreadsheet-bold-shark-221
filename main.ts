@@ -1,6 +1,6 @@
 import{readFileSync,readdirSync,mkdirSync,writeFileSync}from"fs";
 let C={},RF=[],p;
-const E=e=>({e:e}),I=v=>v&&v.e,rk=x=>typeof x=="number"?0:typeof x=="string"?1:2,B0=-25569*864e5;
+const E=e=>({e:e}),I=v=>v&&v.e,rk=x=>typeof x=="number"?0:typeof x=="string"?1:2,B0=-22091616e5;
 const eV=E("#VALUE!"),eD=E("#DIV/0!"),eR=E("#REF!"),eN=E("#NAME?"),eA=E("#N/A"),eU=E("#NUM!");
 const rc=r=>[r.charCodeAt(0)-65,+r.slice(1)-1],at=(c,r)=>String.fromCharCode(65+c)+(r+1);
 function ex(a,b){const A=rc(a),B=rc(b),o=[],x=Math.min(A[1],B[1]),y=Math.max(A[1],B[1]),u=Math.min(A[0],B[0]),v=Math.max(A[0],B[0]);for(let r=x;r<=y;r++)for(let c=u;c<=v;c++)o.push(at(c,r));return o}
@@ -9,7 +9,7 @@ while(m=R.exec(s)){if(m[1])t.push(["n",+m[1]]);else if(m[2])t.push(["s",m[2].sli
 const BP={"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1,"&":2,"+":3,"-":3,"*":4,"/":4,"^":5,"%":6};
 function ps(t){p=0;
 function X(m){let l;
-if("-+".includes(t[p]?.[1])){const o=t[p++][1],C=X(6);l=k=>C(v=>un(o,v,k))}
+if(t[p][0]=="o"&&"-+".includes(t[p][1])){const o=t[p++][1],C=X(6);l=k=>C(v=>un(o,v,k))}
 else{const x=t[p++];
 if(x[0]=="w"){if(t[p]?.[1]=="("){t[p++];const a=[];while(t[p][1]!=")"){a.push(X(0));if(t[p][1]==",")t[p++]}t[p++];l=k=>cl(x[1],a,k)}else l=k=>k(eN)}
 else if(x[0]=="r"){if(t[p]?.[1]==":"){t[p++];const y=t[p++][1],R=ex(x[1],y);RF.push(...R);l=k=>k(eV);l.r=R}else{RF.push(x[1]);l=k=>k(gv(x[1]));l.r=[x[1]]}}
@@ -45,14 +45,14 @@ if(!ty){if(!c)return i;continue}if(ty==1?c<0:c>0)break;b=i}
 return b}
 function ag(a,md,k){let s=0,c=0,mn=1/0,mx=-1/0,tx="";
 const h=(v,rf)=>{if(I(v)){if(md=="COUNT")return;throw v}
-if(md=="COUNT"){if(rk(v)==0||!rf&&(rk(v)==2||rk(v)==1&&NR.test(v.trim())))c++;return}
+if(md=="COUNT"){if(rk(v)==0||!rf&&(rk(v)==2&&v!=null||rk(v)==1&&NR.test(v.trim())))c++;return}
 if(md=="CONCAT"){tx+=tt(v);return}
 if(rf&&rk(v)!=0)return;
 const x=tn(v);s+=x;c++;if(x<mn)mn=x;if(x>mx)mx=x};
 for(const n of a){const cs=n.r;
 if(cs){for(const r of cs)h(gv(r),1)}else h(val(n),0)}
 return k({COUNT:c,CONCAT:tx,AVERAGE:c?isFinite(s/c)?s/c:eU:eD,MIN:c?mn:0,MAX:c?mx:0,SUM:isFinite(s)?s:eU}[md])}
-function tb2(n,a,k){const md=n[0];if(a.length<(md=="V"?3:2)||a.length>(md=="V"?4:3))return k(eV);
+function tb2(n,a,k){const md=n[0],q=md=="V";if(a.length-q<2||a.length-q>3)return k(eV);
 const d=a[md=="I"?0:1];if(!d.r)return k(eV);
 const R=d.r,A=rc(R[0]),B=rc(R.at(-1)),h=B[1]-A[1]+1,w=B[0]-A[0]+1;
 if(md=="I"){const y=nc(a[1]);let r=y,c=1;
@@ -73,7 +73,7 @@ if(n=="DATE"){if(a.length!=3)return k(eV);const[y,m,d]=a.map(nc);if(y<1900||y>99
 if(n[0]=="Y"||n=="MONTH"||n=="DAY"){if(a.length!=1)return k(eV);const s=Math.floor(tn(V(a[0])));if(s<61||s>2958465)return k(eU);const d=new Date(B0+s*864e5);return k({YEAR:d.getUTCFullYear(),MONTH:d.getUTCMonth()+1,DAY:d.getUTCDate()}[n])}
 return k(eN)}
 const{MAKEFUN_INPUT_DIR:IN="/input",MAKEFUN_OUTPUT_DIR:OU="/output"}=process.env;
-const fm=v=>v===null?"0":I(v)?v.e:rk(v)==0?v+"":rk(v)==2?v?"TRUE":"FALSE":JSON.stringify(v);
+const fm=v=>v==null?"0":I(v)?v.e:rk(v)==0?v+"":rk(v)==2?v?"TRUE":"FALSE":JSON.stringify(v);
 for(const id of readdirSync(IN)){let ls;try{ls=readFileSync(IN+"/"+id+"/workbook.txt","utf8").split("\n")}catch{continue}ls.pop();
 C={};const od=[];
 for(const ln of ls){const[r,ct]=ln.split("\t");
